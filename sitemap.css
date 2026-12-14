@@ -455,3 +455,13 @@ url:nth-of-type(36) { --page-title: "Massachusetts Landlord Resource Center"; }
 
 url:nth-of-type(37) { --page-title: "Free Real Estate Tools & Guides"; }
 url:nth-of-type(38) { --page-title: "North Shore Market Reports"; }
+
+url:nth-of-type(39)::before {content:"Swampscott Local Guides & Services";display:block;padding:23px 0 14px;color:var(--blue);font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+url:nth-of-type(39) { --page-title: "Swampscott Homes for Sale"; }
+url:nth-of-type(40) { --page-title: "Swampscott Condos for Sale"; }
+url:nth-of-type(41) { --page-title: "Swampscott Multifamily Homes"; }
+url:nth-of-type(42) { --page-title: "Swampscott Home Valuation"; }
+url:nth-of-type(43) { --page-title: "Swampscott Rental Valuation"; }
+url:nth-of-type(44) { --page-title: "Swampscott Tenant Placement"; }
+url:nth-of-type(45) { --page-title: "Swampscott Housing Market"; }
+url:nth-of-type(46) { --page-title: "Swampscott Property Research"; }
