@@ -474,6 +474,22 @@
       }
     }
   </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4F3M6JQ60E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4F3M6JQ60E');
+    // Count a thank-you arrival once per browser session, not on refresh.
+    try {
+      if (!sessionStorage.getItem('av_lead_counted')) {
+        gtag('event', 'generate_lead');
+        sessionStorage.setItem('av_lead_counted', '1');
+      }
+    } catch (e) { /* Storage unavailable; avoid duplicate lead events. */ }
+  </script>
 </head>
 
 <body>
