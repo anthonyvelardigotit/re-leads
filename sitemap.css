@@ -444,3 +444,11 @@ urlset::after {
     box-shadow: none;
   }
 }
+
+/* Free interactive resources */
+url:nth-of-type(32)::before {content:"Free Interactive Tools & Resources";display:block;padding:23px 0 14px;color:var(--blue);font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+url:nth-of-type(32) { --page-title: "Seller Net Proceeds Calculator"; }
+url:nth-of-type(33) { --page-title: "Multifamily House Hacking Calculator"; }
+url:nth-of-type(34) { --page-title: "Rent vs. Sell Calculator"; }
+url:nth-of-type(35) { --page-title: "Property Management Fee Calculator"; }
+url:nth-of-type(36) { --page-title: "Massachusetts Landlord Resource Center"; }
