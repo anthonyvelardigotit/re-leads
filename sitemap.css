@@ -465,3 +465,21 @@ url:nth-of-type(43) { --page-title: "Swampscott Rental Valuation"; }
 url:nth-of-type(44) { --page-title: "Swampscott Tenant Placement"; }
 url:nth-of-type(45) { --page-title: "Swampscott Housing Market"; }
 url:nth-of-type(46) { --page-title: "Swampscott Property Research"; }
+url:nth-of-type(47)::before {content:"Nahant Local Guides & Services";display:block;padding:23px 0 14px;color:var(--blue);font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+url:nth-of-type(47) { --page-title: "Nahant homes for sale"; }
+url:nth-of-type(48) { --page-title: "Nahant condos for sale"; }
+url:nth-of-type(49) { --page-title: "Nahant multifamily homes"; }
+url:nth-of-type(50) { --page-title: "Nahant home valuation"; }
+url:nth-of-type(51) { --page-title: "Nahant rental valuation"; }
+url:nth-of-type(52) { --page-title: "Nahant tenant placement"; }
+url:nth-of-type(53) { --page-title: "Nahant housing market"; }
+url:nth-of-type(54) { --page-title: "Nahant property research"; }
+url:nth-of-type(55)::before {content:"Marblehead Local Guides & Services";display:block;padding:23px 0 14px;color:var(--blue);font-size:.73rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+url:nth-of-type(55) { --page-title: "Marblehead homes for sale"; }
+url:nth-of-type(56) { --page-title: "Marblehead condos for sale"; }
+url:nth-of-type(57) { --page-title: "Marblehead multifamily homes"; }
+url:nth-of-type(58) { --page-title: "Marblehead home valuation"; }
+url:nth-of-type(59) { --page-title: "Marblehead rental valuation"; }
+url:nth-of-type(60) { --page-title: "Marblehead tenant placement"; }
+url:nth-of-type(61) { --page-title: "Marblehead housing market"; }
+url:nth-of-type(62) { --page-title: "Marblehead property research"; }
