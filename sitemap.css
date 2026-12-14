@@ -150,11 +150,11 @@ lastmod::before {
 /* Section headings */
 
 url:nth-of-type(3)::before,
-url:nth-of-type(10)::before,
-url:nth-of-type(16)::before,
-url:nth-of-type(17)::before,
-url:nth-of-type(20)::before,
-url:nth-of-type(21)::before {
+url:nth-of-type(13)::before,
+url:nth-of-type(23)::before,
+url:nth-of-type(24)::before,
+url:nth-of-type(30)::before,
+url:nth-of-type(31)::before {
   display: block;
   padding: 23px 0 14px;
   color: var(--blue);
@@ -168,27 +168,27 @@ url:nth-of-type(3)::before {
   content: "Buy, Sell & Invest";
 }
 
-url:nth-of-type(10)::before {
+url:nth-of-type(13)::before {
   content: "Lease & Manage";
 }
 
-url:nth-of-type(16)::before {
+url:nth-of-type(23)::before {
   content: "Home Watch & Vacant Home Checks";
 }
 
-url:nth-of-type(17)::before {
+url:nth-of-type(24)::before {
   content: "Plan Your Next Move";
 }
 
-url:nth-of-type(20)::before {
+url:nth-of-type(30)::before {
   content: "Find Your Rental";
 }
 
-url:nth-of-type(21)::before {
+url:nth-of-type(31)::before {
   content: "Explore Your Options";
 }
 
-/* Core website */
+/* Page titles — match sitemap.xml order */
 
 url:nth-of-type(1) {
   --page-title: "Home";
@@ -197,8 +197,6 @@ url:nth-of-type(1) {
 url:nth-of-type(2) {
   --page-title: "About AV Realty & Management";
 }
-
-/* Real estate */
 
 url:nth-of-type(3) {
   --page-title: "North Shore Real Estate";
@@ -221,68 +219,98 @@ url:nth-of-type(7) {
 }
 
 url:nth-of-type(8) {
-  --page-title: "Multifamily & Investment Real Estate";
+  --page-title: "Beverly Real Estate";
 }
 
 url:nth-of-type(9) {
-  --page-title: "Servicios de bienes raíces en español";
+  --page-title: "Danvers Real Estate";
 }
 
-/* Property management */
-
 url:nth-of-type(10) {
-  --page-title: "North Shore Property Management";
+  --page-title: "Peabody Real Estate";
 }
 
 url:nth-of-type(11) {
-  --page-title: "Swampscott Property Management";
+  --page-title: "Multifamily & Investment Real Estate";
 }
 
 url:nth-of-type(12) {
-  --page-title: "Marblehead Property Management";
+  --page-title: "Servicios de bienes raíces en español";
 }
 
 url:nth-of-type(13) {
-  --page-title: "Salem Property Management";
+  --page-title: "North Shore Property Management";
 }
 
 url:nth-of-type(14) {
-  --page-title: "Nahant Property Management";
+  --page-title: "Swampscott Property Management";
 }
 
 url:nth-of-type(15) {
-  --page-title: "Out-of-State & Inherited Property Owners";
+  --page-title: "Marblehead Property Management";
 }
-
-/* Home watch */
 
 url:nth-of-type(16) {
-  --page-title: "Nahant Home Watch & Vacant Home Checks";
+  --page-title: "Salem Property Management";
 }
 
-/* Owner and buyer resources */
-
 url:nth-of-type(17) {
-  --page-title: "Rental Property Calculator";
+  --page-title: "Nahant Property Management";
 }
 
 url:nth-of-type(18) {
-  --page-title: "Free Rent Analysis";
+  --page-title: "Beverly Property Management";
 }
 
 url:nth-of-type(19) {
+  --page-title: "Danvers Property Management";
+}
+
+url:nth-of-type(20) {
+  --page-title: "Peabody Property Management";
+}
+
+url:nth-of-type(21) {
+  --page-title: "Out-of-State & Inherited Property Owners";
+}
+
+url:nth-of-type(22) {
+  --page-title: "North Shore Tenant Placement";
+}
+
+url:nth-of-type(23) {
+  --page-title: "Nahant Home Watch & Vacant Home Checks";
+}
+
+url:nth-of-type(24) {
+  --page-title: "North Shore Home Selling Guide";
+}
+
+url:nth-of-type(25) {
+  --page-title: "North Shore First-Time Homebuyer Guide";
+}
+
+url:nth-of-type(26) {
+  --page-title: "Massachusetts Property Management Costs";
+}
+
+url:nth-of-type(27) {
+  --page-title: "Rental Property Calculator";
+}
+
+url:nth-of-type(28) {
+  --page-title: "Free Rent Analysis";
+}
+
+url:nth-of-type(29) {
   --page-title: "Mortgage Calculator";
 }
 
-/* Apartments */
-
-url:nth-of-type(20) {
+url:nth-of-type(30) {
   --page-title: "North Shore Apartments";
 }
 
-/* Rent or sell */
-
-url:nth-of-type(21) {
+url:nth-of-type(31) {
   --page-title: "Rent or Sell Your North Shore Home";
 }
 
@@ -362,11 +390,11 @@ urlset::after {
   }
 
   url:nth-of-type(3)::before,
-  url:nth-of-type(10)::before,
-  url:nth-of-type(16)::before,
-  url:nth-of-type(17)::before,
-  url:nth-of-type(20)::before,
-  url:nth-of-type(21)::before {
+  url:nth-of-type(13)::before,
+  url:nth-of-type(23)::before,
+  url:nth-of-type(24)::before,
+  url:nth-of-type(30)::before,
+  url:nth-of-type(31)::before {
     font-size: .66rem;
     letter-spacing: .1em;
   }
