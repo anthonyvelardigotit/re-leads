@@ -1,0 +1,23 @@
+
+.av-guide{max-width:1120px;margin:auto;padding:clamp(32px,6vw,80px) 24px;color:#102541}
+.av-guide h2{font:normal clamp(30px,4vw,48px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0 0 24px}
+.av-guide h3{font:normal 27px/1.22 Georgia,serif;margin:0 0 12px;color:inherit}
+.av-guide p{line-height:1.8;margin:0 0 16px;color:inherit}
+.av-label{display:block;font:bold 12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#28665e;margin-bottom:12px}
+.av-layout{display:grid;grid-template-columns:1.65fr 1fr;gap:7%;align-items:start}
+.av-step{padding:24px 0 12px;border-top:1px solid #cdd8d8}
+.av-note{background:#0b2938;color:white;border-radius:4px 32px 4px 4px;padding:clamp(22px,3vw,38px);border-top:5px solid #dbbb79}
+.av-note .av-label,.av-note a{color:#ffdfa3}
+.av-guide a{display:block;padding:12px 0;text-decoration:underline;text-underline-offset:4px;font-weight:600;line-height:1.5}
+.av-note a{border-top:1px solid #ffffff38}
+.av-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+.av-links a{background:#edf4f2;color:#0b4144;padding:18px;border-left:3px solid #ad8550}
+.av-links a:hover,.av-links a:focus{background:#dbeae6}
+body.av-field .hero h1{font:normal clamp(38px,5.4vw,74px)/1.05 Georgia,serif;letter-spacing:-.035em;max-width:850px;color:white}
+body.av-field .hero{background-image:linear-gradient(100deg,#07162ff5,#082834bb 64%,#07162f70),url('/hero.jpg')}
+@media(max-width:800px){.av-layout{display:block}.av-note{margin-top:18px}.av-guide{padding-inline:20px}}
+.mh-math label,.mh-math span{display:block;color:white;font:500 15px/1.5 system-ui}
+.mh-math input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #97bcb9;background:#f7fcfa;color:#102541;border-radius:6px;font:500 18px system-ui;padding:10px;margin:5px 0 15px}
+.mh-math output{display:block;margin:5px 0 20px;color:#ffdfa3;font:normal 28px Georgia;overflow-wrap:anywhere}
+.av-field #numbers{scroll-margin-top:100px}.av-layout>*{min-width:0}.av-note p{font-size:16px}
+.av-field .hero h1{overflow-wrap:anywhere}
