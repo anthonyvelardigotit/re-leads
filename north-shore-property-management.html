@@ -1118,6 +1118,7 @@
     gtag('js', new Date());
     gtag('config', 'G-4F3M6JQ60E');
   </script>
+  <link rel="stylesheet" href="/core-pages.css">
 </head>
 
 <body>
@@ -1125,7 +1126,7 @@
 
   <nav aria-label="Primary navigation">
     <a class="brand" href="/" aria-label="AV Realty &amp; Management home">
-      <img src="logo.png" alt="" width="67" height="48">
+      <img src="/logo.png" alt="" width="78" height="56">
       <span>AV Realty<br>&amp; Management</span>
     </a>
 
@@ -1140,12 +1141,13 @@
     </button>
 
     <div class="nav-links" id="navLinks">
-      <a href="north-shore-real-estate.html">Real Estate</a>
-      <a href="north-shore-property-management.html" aria-current="page">
+      <a href="/north-shore-real-estate.html">Real Estate</a>
+      <a href="/north-shore-property-management.html" aria-current="page">
         Property Management
       </a>
-      <a href="north-shore-ma-apartments.html">Apartments</a>
-      <a href="/resources.html">Resources</a><a href="about.html">About</a>
+      <a href="/north-shore-ma-apartments.html">Apartments</a>
+      <a href="/resources.html">Resources</a>
+      <a href="/about.html">About</a>
       <a href="#pm-contact">Contact</a>
       <a
         class="portal-btn"
@@ -1158,18 +1160,11 @@
     </div>
   </nav>
 
-  <header>
+  <header class="service-hero">
     <div class="hero-overlay">
-      <p class="hero-label">North Shore Massachusetts Property Management</p>
-
-      <h1 class="hero-title">
-        North Shore Property Management.<br>Ownership Made Easier.
-      </h1>
-
-      <p class="hero-subtitle">
-        Professional leasing, maintenance coordination, and rental operations
-        for owners who want their property cared for and their time back.
-      </p>
+      <p class="hero-label">AV Realty &amp; Management</p>
+      <h1 class="hero-title">North Shore <span class="service-name">Property Management</span></h1>
+      <p class="hero-subtitle">We help rental owners set rents, find tenants, collect payments, and coordinate repairs across the North Shore.</p>
 
       <div class="hero-cta">
         <a
@@ -1780,9 +1775,28 @@
         title="Map of AV Realty &amp; Management in Swampscott, Massachusetts"
       ></iframe>
     </div>
-  <section class="container" style="padding:40px 24px" aria-labelledby="expanded-resources"><h2 id="expanded-resources">Explore more North Shore services and resources</h2><ul><li><a href="/beverly-property-management.html">Beverly property management</a></li><li><a href="/danvers-property-management.html">Danvers property management</a></li><li><a href="/peabody-property-management.html">Peabody property management</a></li><li><a href="/massachusetts-property-management-costs.html">Massachusetts property management costs</a></li><li><a href="/north-shore-tenant-placement.html">North Shore tenant placement</a></li></ul></section>
-<section style="max-width:1120px;margin:32px auto;padding:28px 24px"><h2>Free real estate planning tools</h2><p>Explore your own numbers without registration or an obligation to contact us.</p><ul><li><a href="/rent-or-sell-calculator.html">Rent vs. Sell Calculator</a></li><li><a href="/property-management-fee-calculator.html">Property Management Fee Calculator</a></li><li><a href="/massachusetts-landlord-resource-center.html">Massachusetts Landlord Resource Center</a></li></ul></section>
-<section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Free tools for rental owners</h2><p><a href="/property-management-fee-calculator.html">Compare management fees</a> · <a href="/massachusetts-landlord-resource-center.html">Landlord checklist</a> · <a href="/rent-or-sell-calculator.html">Compare renting and selling</a></p></section></main>
+  <section class="planning" aria-labelledby="expanded-resources">
+    <div class="planning-inner">
+      <h2 id="expanded-resources">Resources for rental owners</h2>
+      <div class="planning-grid">
+        <div class="planning-group">
+          <h3>Local services</h3>
+          <a href="/beverly-property-management.html">Beverly property management</a>
+          <a href="/danvers-property-management.html">Danvers property management</a>
+          <a href="/peabody-property-management.html">Peabody property management</a>
+        </div>
+        <div class="planning-group">
+          <h3>Guides and calculators</h3>
+          <a href="/massachusetts-property-management-costs.html">Massachusetts property management costs</a>
+          <a href="/north-shore-tenant-placement.html">North Shore tenant placement</a>
+          <a href="/rent-or-sell-calculator.html">Rent vs. Sell Calculator</a>
+          <a href="/property-management-fee-calculator.html">Property Management Fee Calculator</a>
+          <a href="/massachusetts-landlord-resource-center.html">Massachusetts Landlord Resource Center</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
   <footer>
     <div style="margin-bottom:10px; font-weight:700">
@@ -1798,7 +1812,7 @@
     </div>
 
     <div class="footer-links">
-      <a href="index.html">Home</a>
+      <a href="/">Home</a>
       <a href="index.html#contact">Contact</a>
       <a href="swampscott-property-management.html">Swampscott</a>
       <a href="marblehead-property-management.html">Marblehead</a>
@@ -1831,7 +1845,12 @@
         LinkedIn
       </a>
     </div>
-  <p><a href="/resources.html">Free tools &amp; guides</a> · <a href="/market-reports.html">Market reports</a> · <a href="/sitemap.xml">Sitemap</a></p></footer>
+    <div class="site-tools">
+      <a href="/resources.html">Free tools &amp; guides</a>
+      <a href="/market-reports.html">Market reports</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </footer>
 
   <div class="mobile-contact" aria-label="Quick contact">
     <a href="tel:9782773435">Call Us</a>
