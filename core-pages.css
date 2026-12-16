@@ -1,0 +1,79 @@
+/* Shared styles for the homepage and the three primary service pages. */
+nav .brand img { width: 78px; height: 56px; display: block; }
+nav .portal-btn { border: 1px solid #c8a75d99; border-radius: 8px; padding: 10px 12px; }
+nav .nav-links a[aria-current] { text-decoration-thickness: 2px; }
+nav .nav-links[hidden] { display: none; }
+header .hero-label { display: flex; align-items: center; gap: 12px; color: #ead9ad; }
+header .hero-label::before { content: ""; width: 32px; height: 2px; background: #c8a75d; }
+header .hero-title, header .hero-subtitle { text-wrap: balance; }
+header.service-hero {
+  min-height: 510px;
+  padding: clamp(56px, 6vw, 88px) 24px;
+  background-color: #07162f;
+}
+.service-hero .hero-title {
+  max-width: 850px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  margin-bottom: 20px;
+}
+.service-hero .hero-subtitle { max-width: 640px; line-height: 1.65; }
+header .btn { min-height: 48px; border-radius: 8px; }
+header .hero-shortcuts { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+:is(nav, header, footer, .planning) a:focus-visible {
+  outline: 3px solid #d2ad59;
+  outline-offset: 4px;
+}
+.planning { background: #f4f6f9; padding: clamp(40px, 6vw, 76px) 24px; }
+.planning-inner { max-width: 1132px; margin: auto; }
+.planning h2 { color: #07162f; margin: 0 0 28px; text-align: left; }
+.planning-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.planning-group {
+  padding: clamp(18px, 3vw, 32px);
+  background: white;
+  border: 1px solid #dce2ea;
+  border-top: 3px solid #bc994e;
+  border-radius: 12px;
+}
+.planning h3 { margin: 0 0 12px; font-size: 1.2rem; color: #07162f; }
+.planning a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  color: #183959;
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-top: 1px solid #e4e9ef;
+}
+.planning a::after { content: "→"; color: #846425; }
+.planning a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer .site-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff30;
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  nav .brand span { display: none; }
+  nav .nav-links { gap: 12px; }
+}
+@media (max-width: 900px) {
+  nav .brand img { width: 62px; height: 44px; }
+  nav .nav-links { max-height: calc(100dvh - 90px); overflow-y: auto; }
+}
+@media (max-width: 700px) {
+  .planning-grid { grid-template-columns: 1fr; }
+  header.service-hero { min-height: 0; padding: 44px 20px; }
+  .service-hero .hero-title { font-size: clamp(1.9rem, 8.6vw, 2.65rem); }
+  .service-hero .hero-subtitle { font-size: 1rem; margin-bottom: 22px; }
+  header .hero-shortcuts { gap: 12px 18px; }
+}
+.service-hero .service-name { display: inline-block; max-width: 100%; }
