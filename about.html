@@ -810,6 +810,46 @@
         animation: none !important;
       }
     }
+    .support { padding-top: 24px; }
+    .support > p { max-width: 740px; }
+    .support-grid, #support-contact { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 30px; }
+    .support-grid article {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: clamp(20px, 2vw, 32px);
+      background: #f5f7fa;
+      border: 1px solid #dfe5ec;
+      border-radius: 16px;
+    }
+    .support-grid img { width: 32%; height: auto; border-radius: 12px; }
+    .support h3 { margin: 0; font-size: 1.4rem; }
+    .support-grid strong { color: #635027; font-size: .9rem; }
+    .support-grid p { margin: 12px 0; }
+    .support-grid a { color: #163c63; text-decoration: underline; text-underline-offset: 4px; }
+    #support-contact { background: #07162f; color: white; padding: clamp(22px, 4vw, 46px); border-radius: 16px; }
+    #support-contact :is(h3,p,.wide) { grid-column: 1 / -1; color: inherit; margin: 0; }
+    #support-contact :is(input,select,textarea) {
+      display: block;
+      width: 100%;
+      background: white;
+      color: #07162f;
+      padding: 12px;
+      border-radius: 6px;
+      border: 0;
+      margin-top: 6px;
+      font: inherit;
+    }
+    #support-contact button { cursor: pointer; justify-self: start; }
+    @media (max-width: 980px) {
+      .support-grid { grid-template-columns: 1fr; }
+      .support-grid img { max-width: 160px; }
+    }
+    @media (max-width: 600px) {
+      .support-grid article { flex-direction: column; }
+      .support-grid img { width: 48%; }
+      #support-contact { grid-template-columns: minmax(0,1fr); }
+    }
   </style>
 
   <script type="application/ld+json">{
@@ -901,7 +941,7 @@
       <div class="hero-copy">
         <p class="hero-label">About AV Realty &amp; Management</p>
 
-        <h1>Local Knowledge. Thoughtful Service. Lasting Relationships.</h1>
+        <h1>Meet AV Realty &amp; Management</h1>
 
         <p class="hero-subtitle">
           AV Realty &amp; Management brings real estate brokerage, hands-on
@@ -912,8 +952,8 @@
         </p>
 
         <div class="hero-actions">
-          <a class="btn gold-btn" href="index.html#contact">
-            Start a Conversation
+          <a class="btn gold-btn" href="#support">
+            Meet Our Support Partners
           </a>
 
           <a
@@ -1033,6 +1073,54 @@
           <span>Owner &amp; Managing Broker</span>
         </aside>
       </div>
+    </section>
+
+    <section class="section support" id="support" aria-labelledby="support-title">
+      <p class="eyebrow">Backup support</p>
+      <h2 id="support-title">Who helps when Anthony is away?</h2>
+      <p>Anthony is your primary contact. For planned absences, he can arrange coverage with two North Shore professionals who bring experience in property management and maintenance.</p>
+      <div class="support-grid">
+        <article>
+          <img src="/dan-gray.webp" alt="Dan Gray" width="640" height="640" loading="lazy">
+          <div>
+            <h3>Dan Gray</h3>
+            <strong>Property management support</strong>
+            <p>Dan brings experience as a regional property manager. During scheduled coverage, he can help with resident questions and follow up on day-to-day property issues.</p>
+            <a href="#support-contact" data-topic="Property management">Ask about management →</a>
+          </div>
+        </article>
+        <article>
+          <img src="/shane-martin.webp" alt="Shane Martin" width="640" height="640" loading="lazy">
+          <div>
+            <h3>Shane Martin</h3>
+            <strong>Maintenance support</strong>
+            <p>As a maintenance supervisor, Shane has experience assessing repair needs and scheduling work. During scheduled coverage, he can help coordinate repairs and follow up with contractors.</p>
+            <a href="#support-contact" data-topic="Maintenance">Ask about maintenance →</a>
+          </div>
+        </article>
+      </div>
+      <form id="support-contact" action="https://api.web3forms.com/submit" method="post" aria-labelledby="support-heading">
+        <h3 id="support-heading">Contact AV Realty &amp; Management</h3>
+        <p>Anthony receives these inquiries. For urgent repairs, residents should use the emergency contact provided in their move-in instructions.</p>
+            <input type="hidden" name="access_key" value="84a59070-e01a-4b1b-ad1d-416a5e719422">
+            <input type="hidden" name="subject" value="AV Realty | Property support inquiry">
+            <input type="hidden" name="from_name" value="AV Realty &amp; Management Website">
+            <input type="hidden" name="redirect" value="https://avrealtymanagement.com/thankyou.html">
+            <input type="hidden" name="form_source" value="About page">
+            <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
+
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+        <label class="wide">Topic
+          <select name="service" required>
+            <option>General inquiry</option>
+            <option>Property management</option>
+            <option>Maintenance</option>
+          </select>
+        </label>
+        <label class="wide">How can we help?<textarea name="message" rows="4" required></textarea></label>
+        <button type="submit" class="btn gold-btn">Send inquiry</button>
+      </form>
     </section>
 
     <section class="section alt">
@@ -1288,5 +1376,17 @@
       }
     })();
   </script>
+  <script>
+    const supportForm = document.getElementById('support-contact');
+    document.querySelectorAll('[data-topic]').forEach(link => {
+      link.addEventListener('click', () => {
+        supportForm.elements.service.value = link.dataset.topic;
+      });
+    });
+    supportForm.addEventListener('submit', () => {
+      supportForm.elements.subject.value = 'AV Realty | ' + supportForm.elements.service.value;
+    });
+  </script>
 </body>
 </html>
+
