@@ -482,6 +482,7 @@
     gtag('config', 'G-4F3M6JQ60E');
   </script>
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -572,8 +573,8 @@
             the recurring responsibilities of management, starting
             with the property’s current needs and your priorities.
           </p>
-
-          <div class="callout">
+          <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Beverly%2C_Massachusetts.jpg/500px-Beverly%2C_Massachusetts.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Downtown Beverly</figcaption></figure>
+        <div class="callout">
             <h3>Already have tenants in place?</h3>
             <p>
               You do not need to wait for a vacancy to discuss
@@ -978,6 +979,13 @@
     </div>
   <section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Free tools for rental owners</h2><p><a href="/property-management-fee-calculator.html">Compare management fees</a> · <a href="/massachusetts-landlord-resource-center.html">Landlord checklist</a> · <a href="/rent-or-sell-calculator.html">Compare renting and selling</a></p></section></main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Beverly%2C_Massachusetts.jpg">Downtown Beverly</a> by Quintin Soloviev · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div class="footer-brand">AV Realty &amp; Management</div>
     <address>5 Huron Street, Swampscott, MA 01907</address>
@@ -1085,6 +1093,16 @@
         mobile.addListener(resetMenu);
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

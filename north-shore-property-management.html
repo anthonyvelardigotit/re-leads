@@ -1120,6 +1120,7 @@
   </script>
   <link rel="stylesheet" href="/core-pages.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -1403,7 +1404,8 @@
         </p>
 
         <div class="market-grid">
-          <article class="market-card">
+          <article class="market-card av-town-card">
+            <a class="av-scene" href="swampscott-property-management.html" aria-label="Explore Swampscott Property Management"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Swampscott_Public_Library.jpg/500px-Swampscott_Public_Library.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Swampscott Property Management</h3>
             <p>
               Hands-on local oversight for single-family rentals, condos,
@@ -1416,7 +1418,8 @@
             </a>
           </article>
 
-          <article class="market-card">
+          <article class="market-card av-town-card">
+            <a class="av-scene" href="marblehead-property-management.html" aria-label="Explore Marblehead Property Management"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Marblehead_Massachusetts_street_scene_and_buildings.JPG/500px-Marblehead_Massachusetts_street_scene_and_buildings.JPG" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Marblehead Property Management</h3>
             <p>
               Higher-touch management for owners who want organized leasing,
@@ -1428,7 +1431,8 @@
             </a>
           </article>
 
-          <article class="market-card">
+          <article class="market-card av-town-card">
+            <a class="av-scene" href="salem-property-management.html" aria-label="Explore Salem Property Management"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Salem_Willows_Path.jpg/330px-Salem_Willows_Path.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Salem Property Management</h3>
             <p>
               Practical management support for condos, multifamily rentals,
@@ -1440,7 +1444,8 @@
             </a>
           </article>
 
-          <article class="market-card">
+          <article class="market-card av-town-card">
+            <a class="av-scene" href="nahant-property-management.html" aria-label="Explore Nahant Property Management"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Bailey%27s_Hill_gazebo_in_Nahant%2C_Massachusetts.jpg/500px-Bailey%27s_Hill_gazebo_in_Nahant%2C_Massachusetts.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Nahant Property Management</h3>
             <p>
               Local coordination for owners who may need reliable on-the-ground
@@ -1799,6 +1804,16 @@
   </section>
 </main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Swampscott_Public_Library.jpg">Swampscott Public Library</a> by Elizabeth B. Thomsen · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Wikimedia Commons, cropped for display</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Massachusetts_street_scene_and_buildings.JPG">Neighboring homes on a Marblehead street</a> by Tomwsulcer · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · Wikimedia Commons, cropped for display</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Salem_Willows_Path.jpg">Autumn at Salem Willows</a> by Fletcher6 · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Wikimedia Commons, cropped for display</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Bailey%27s_Hill_gazebo_in_Nahant%2C_Massachusetts.jpg">Bailey’s Hill gazebo in Nahant</a> by JPizzle1122 · Public domain · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div style="margin-bottom:10px; font-weight:700">
       AV Realty &amp; Management
@@ -1911,6 +1926,16 @@
         });
       });
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

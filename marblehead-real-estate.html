@@ -409,6 +409,7 @@
   </script>
 <link rel="stylesheet" href="/marblehead-guides.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -618,6 +619,7 @@
           <a class="text-link"
             href="https://idx.mlspin.com/MLS.IDX/Search?AgentId=CN252567"
             target="_blank" rel="noopener">Search Marblehead &amp; Nearby Towns in MLS →</a>
+          <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Marblehead_Light_sunset.jpg/500px-Marblehead_Light_sunset.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Sailboats and Marblehead Light at sunset</figcaption></figure>
         </div>
 
         <div class="service-list">
@@ -811,6 +813,13 @@
     </div>
   <section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Related free planning tools</h2><p><a href="/seller-net-proceeds-calculator.html">Seller proceeds calculator</a> · <a href="/multifamily-house-hacking-calculator.html">House hacking calculator</a></p></section><section class="section"><div class="container"><h2>Local property guides and services</h2><ul><li><a href="/marblehead-homes-for-sale.html">Marblehead homes for sale</a></li><li><a href="/marblehead-condos-for-sale.html">Marblehead condos for sale</a></li><li><a href="/marblehead-multifamily-homes.html">Marblehead multifamily homes</a></li><li><a href="/marblehead-home-valuation.html">Marblehead home valuation</a></li><li><a href="/marblehead-rental-valuation.html">Marblehead rental valuation</a></li><li><a href="/marblehead-tenant-placement.html">Marblehead tenant placement</a></li><li><a href="/marblehead-housing-market.html">Marblehead housing market</a></li><li><a href="/marblehead-property-research.html">Marblehead property research</a></li></ul></div></section><section class="av-guide"><h2>Marblehead buyer, seller and investor guides</h2><div class="av-links"><a href="/marblehead-neck-homes.html">Marblehead Neck homes →</a><a href="/marblehead-old-town-homes.html">Old Town homes →</a><a href="/marblehead-devereux-beach-homes.html">Homes near Devereux Beach →</a><a href="/marblehead-downsizing.html">Downsizing →</a><a href="/marblehead-selling-a-historic-home.html">Historic home sales →</a><a href="/marblehead-selling-a-condo.html">Condo sales →</a><a href="/marblehead-selling-an-inherited-home.html">Inherited home sales →</a><a href="/marblehead-rent-or-sell.html">Rent or sell →</a><a href="/marblehead-two-family-owner-occupancy.html">Owner-occupied two-families →</a><a href="/marblehead-investment-property-analysis.html">Rental investment analysis →</a></div></section></main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Light_sunset.jpg">Sailboats and Marblehead Light at sunset</a> by Oceanhistory · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div class="footer-brand">AV Realty &amp; Management</div>
     <address>5 Huron Street, Swampscott, MA 01907</address>
@@ -916,6 +925,16 @@
         mobile.addListener(resetMenu);
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

@@ -754,6 +754,7 @@
   </script>
   <link rel="stylesheet" href="/core-pages.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -1341,14 +1342,17 @@
 
       <section class="section" id="areas">
         <div class="section-inner">
-          <p class="eyebrow">Local Rental Search</p>
+          <div class="av-area-intro">
+            <div><p class="eyebrow">Local Rental Search</p>
           <h2>Explore North Shore Rental Areas</h2>
           <p class="section-intro">
             Rental inventory, pricing, commute options, housing styles,
             and availability can vary substantially from one North Shore
             community to another. If you are flexible, selecting multiple
             communities may expand the number of opportunities that fit your search.
-          </p>
+          </p></div>
+            <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Marblehead_Massachusetts_street_scene_and_buildings.JPG/500px-Marblehead_Massachusetts_street_scene_and_buildings.JPG" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Neighboring homes on a Marblehead street</figcaption></figure>
+          </div>
 
           <div class="city-grid">
             <article class="city-card">
@@ -1504,6 +1508,13 @@
 
     </div>
   </main>
+
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Massachusetts_street_scene_and_buildings.JPG">Neighboring homes on a Marblehead street</a> by Tomwsulcer · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
 
   <footer>
     <div style="font-weight:700; font-size:1rem">AV Realty &amp; Management</div>
@@ -2020,6 +2031,16 @@
         initializeMap();
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

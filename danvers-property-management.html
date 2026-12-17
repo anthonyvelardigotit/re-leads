@@ -482,6 +482,7 @@
     gtag('config', 'G-4F3M6JQ60E');
   </script>
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -572,8 +573,8 @@
             the recurring responsibilities of management, starting
             with the property’s current needs and your priorities.
           </p>
-
-          <div class="callout">
+          <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Putnam_House%2C_Danvers%2C_Massachusetts_-_side_view.JPG/500px-Putnam_House%2C_Danvers%2C_Massachusetts_-_side_view.JPG" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Putnam House in Danvers</figcaption></figure>
+        <div class="callout">
             <h3>Already have tenants in place?</h3>
             <p>
               You do not need to wait for a vacancy to discuss
@@ -978,6 +979,13 @@
     </div>
   <section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Free tools for rental owners</h2><p><a href="/property-management-fee-calculator.html">Compare management fees</a> · <a href="/massachusetts-landlord-resource-center.html">Landlord checklist</a> · <a href="/rent-or-sell-calculator.html">Compare renting and selling</a></p></section></main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Putnam_House%2C_Danvers%2C_Massachusetts_-_side_view.JPG">Putnam House in Danvers</a> by Daderot · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div class="footer-brand">AV Realty &amp; Management</div>
     <address>5 Huron Street, Swampscott, MA 01907</address>
@@ -1085,6 +1093,16 @@
         mobile.addListener(resetMenu);
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

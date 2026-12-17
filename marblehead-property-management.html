@@ -423,6 +423,7 @@
   </script>
 <link rel="stylesheet" href="/marblehead-guides.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -521,7 +522,8 @@
               storage, exterior maintenance, and coastal exposure are
               details to review when planning management and leasing.
             </p>
-          </div>
+          <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Marblehead_Massachusetts_street_scene_and_buildings.JPG/500px-Marblehead_Massachusetts_street_scene_and_buildings.JPG" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Neighboring homes on a Marblehead street</figcaption></figure>
+        </div>
 
           <div class="contact-links">
             <a href="tel:+19782773435">Call (978) 277-3435</a>
@@ -854,6 +856,13 @@
     </div>
   <section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Free tools for rental owners</h2><p><a href="/property-management-fee-calculator.html">Compare management fees</a> · <a href="/massachusetts-landlord-resource-center.html">Landlord checklist</a> · <a href="/rent-or-sell-calculator.html">Compare renting and selling</a></p></section><section class="section"><div class="container"><h2>Local property guides and services</h2><ul><li><a href="/marblehead-homes-for-sale.html">Marblehead homes for sale</a></li><li><a href="/marblehead-condos-for-sale.html">Marblehead condos for sale</a></li><li><a href="/marblehead-multifamily-homes.html">Marblehead multifamily homes</a></li><li><a href="/marblehead-home-valuation.html">Marblehead home valuation</a></li><li><a href="/marblehead-rental-valuation.html">Marblehead rental valuation</a></li><li><a href="/marblehead-tenant-placement.html">Marblehead tenant placement</a></li><li><a href="/marblehead-housing-market.html">Marblehead housing market</a></li><li><a href="/marblehead-property-research.html">Marblehead property research</a></li></ul></div></section><section class="av-guide"><h2>Planning for your Marblehead rental</h2><div class="av-links"><a href="/marblehead-rent-or-sell.html">Rent or sell →</a><a href="/marblehead-two-family-owner-occupancy.html">Owner-occupied two-families →</a><a href="/marblehead-investment-property-analysis.html">Rental investment analysis →</a><a href="/marblehead-property-management-fees.html">Property management fees →</a><a href="/marblehead-absentee-landlords.html">Out-of-town landlords →</a><a href="/marblehead-furnished-winter-rentals.html">Furnished winter rentals →</a><a href="/marblehead-lease-renewal.html">Lease renewal strategy →</a></div></section></main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Massachusetts_street_scene_and_buildings.JPG">Neighboring homes on a Marblehead street</a> by Tomwsulcer · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div class="footer-brand">AV Realty &amp; Management</div>
     <address>5 Huron Street, Swampscott, MA 01907</address>
@@ -960,6 +969,16 @@
         mobile.addListener(resetMenu);
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>
