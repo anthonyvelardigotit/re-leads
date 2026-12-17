@@ -1397,6 +1397,104 @@
         transform: none;
       }
     }
+
+    /* North Shore photography */
+    .market-grid { gap: 22px; }
+    .market-grid .market-card {
+      padding: 0;
+      overflow: hidden;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px #07162f0a;
+    }
+    .market-photo, .neighborhood-photo {
+      display: block;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      background: #0c2340 url('/hero.jpg') center / cover;
+    }
+    .market-photo { aspect-ratio: 4 / 5; }
+    .neighborhood-photo {
+      aspect-ratio: 16 / 9;
+      margin-top: 28px;
+      border-radius: 12px;
+    }
+    .market-photo img, .neighborhood-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .market-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 30%, #05162a30 52%, #041329ec);
+    }
+    .market-photo h3 {
+      position: absolute;
+      z-index: 1;
+      bottom: 20px;
+      left: 20px;
+      margin: 0;
+      color: white;
+      font: 400 clamp(1.7rem, 2.45vw, 2.2rem)/1.14 Georgia, serif;
+      letter-spacing: -.025em;
+    }
+    .market-photo h3::before {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 2px;
+      margin-bottom: 13px;
+      background: #e7c781;
+    }
+    .market-photo:focus-visible, .neighborhood-photo:focus-visible {
+      outline: 3px solid #f9d484;
+      outline-offset: -5px;
+    }
+    .market-grid .market-links { gap: 0; padding: 6px 18px; }
+    .market-grid .market-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      font-size: .85rem;
+      color: #0a2343;
+    }
+    .market-links a + a { border-top: 1px solid var(--line); }
+    .market-links span { font-size: 1.1rem; color: #84632c; }
+    .photo-notes { margin-top: 20px; font-size: .78rem; color: var(--muted); }
+    .photo-notes summary { cursor: pointer; width: fit-content; margin: auto; }
+    .photo-notes ul { max-width: 660px; margin: 14px auto; padding-left: 22px; }
+    @media (max-width: 1040px) {
+      .market-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .market-photo { aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 620px) {
+      .market-grid { grid-template-columns: 1fr; }
+      .market-grid .market-photo h3 { font-size: 2rem; margin: 0; }
+      .market-photo { aspect-ratio: 16 / 10; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .market-photo img, .neighborhood-photo img { transition: transform .9s ease; }
+      @media (hover: hover) {
+        .market-photo:hover img, .neighborhood-photo:hover img { transform: scale(1.05); }
+      }
+      @supports (animation-timeline: view()) {
+        @keyframes coast-entry {
+          from { opacity: .74; transform: translateY(18px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .market-card, .neighborhood-photo, .listing-copy {
+          animation: coast-entry linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 45%;
+        }
+        .market-card:focus-within, .neighborhood-photo:focus { animation: none; }
+      }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -1638,6 +1736,9 @@
       <section class="why-av section-spacious" aria-labelledby="why-av-heading">
         <div class="section-heading-left">
           <p class="eyebrow">Why AV Realty &amp; Management</p>
+          <a class="neighborhood-photo" href="/marblehead-real-estate.html" aria-label="Explore Marblehead real estate">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Marblehead_Massachusetts_street_scene_and_buildings.JPG/500px-Marblehead_Massachusetts_street_scene_and_buildings.JPG" alt="Neighboring homes on a Marblehead street" loading="lazy" decoding="async" width="500" height="375">
+          </a>
           <h2 id="why-av-heading">Local Expertise. Thoughtful Service.</h2>
           <p>
             AV Realty &amp; Management connects local market knowledge with
@@ -1677,62 +1778,67 @@
 
       <section class="section-spacious" aria-labelledby="markets-heading">
         <p class="eyebrow">Featured Local Markets</p>
-        <h2 id="markets-heading">North Shore Knowledge, Market by Market</h2>
+        <h2 id="markets-heading">Explore the North Shore</h2>
         <p class="section-intro">
-          Explore dedicated real estate and property-management resources
-          for four core communities, with broader service throughout
-          the surrounding North Shore.
+          Choose a town to explore homes for sale or find help managing a rental property.
         </p>
 
         <div class="market-grid">
           <article class="market-card">
-            <h3>Swampscott</h3>
-            <p>
-              Local guidance for homeowners, buyers, sellers, landlords,
-              and rental-property owners.
-            </p>
+            <a class="market-photo" href="/swampscott-real-estate.html" aria-label="Explore Swampscott real estate">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Swampscott_.jpg/500px-Swampscott_.jpg" alt="Boston skyline from the Swampscott shore" loading="lazy" decoding="async" width="500" height="375">
+              <h3>Swampscott</h3>
+            </a>
             <div class="market-links">
-              <a href="/swampscott-real-estate.html">Real Estate →</a>
-              <a href="/swampscott-property-management.html">Property Management →</a>
+              <a href="/swampscott-real-estate.html" aria-label="Swampscott real estate">Real Estate <span aria-hidden="true">→</span></a>
+              <a href="/swampscott-property-management.html" aria-label="Swampscott property management">Property Management <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <article class="market-card">
-            <h3>Marblehead</h3>
-            <p>
-              Property-specific brokerage and management guidance for
-              a distinctive coastal housing market.
-            </p>
+            <a class="market-photo" href="/marblehead-real-estate.html" aria-label="Explore Marblehead real estate">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Marblehead_Light_sunset.jpg/500px-Marblehead_Light_sunset.jpg" alt="Sailboats and Marblehead Light at sunset" loading="lazy" decoding="async" width="500" height="375">
+              <h3>Marblehead</h3>
+            </a>
             <div class="market-links">
-              <a href="/marblehead-real-estate.html">Real Estate →</a>
-              <a href="/marblehead-property-management.html">Property Management →</a>
+              <a href="/marblehead-real-estate.html" aria-label="Marblehead real estate">Real Estate <span aria-hidden="true">→</span></a>
+              <a href="/marblehead-property-management.html" aria-label="Marblehead property management">Property Management <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <article class="market-card">
-            <h3>Salem</h3>
-            <p>
-              Support for residential sales, condos, multifamily properties,
-              rentals, and ongoing property operations.
-            </p>
+            <a class="market-photo" href="/salem-real-estate.html" aria-label="Explore Salem real estate">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/House_of_the_Seven_Gables_%28front_angle%29_-_Salem%2C_Massachusetts.jpg/500px-House_of_the_Seven_Gables_%28front_angle%29_-_Salem%2C_Massachusetts.jpg" alt="The House of the Seven Gables in Salem" loading="lazy" decoding="async" width="500" height="375">
+              <h3>Salem</h3>
+            </a>
             <div class="market-links">
-              <a href="/salem-real-estate.html">Real Estate →</a>
-              <a href="/salem-property-management.html">Property Management →</a>
+              <a href="/salem-real-estate.html" aria-label="Salem real estate">Real Estate <span aria-hidden="true">→</span></a>
+              <a href="/salem-property-management.html" aria-label="Salem property management">Property Management <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <article class="market-card">
-            <h3>Nahant</h3>
-            <p>
-              Local brokerage and hands-on property oversight for owners
-              and clients navigating this coastal community.
-            </p>
+            <a class="market-photo" href="/nahant-real-estate.html" aria-label="Explore Nahant real estate">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/40_steps_edited.jpg/500px-40_steps_edited.jpg" alt="Stairs to Forty Steps Beach in Nahant" loading="lazy" decoding="async" width="500" height="375">
+              <h3>Nahant</h3>
+            </a>
             <div class="market-links">
-              <a href="/nahant-real-estate.html">Real Estate →</a>
-              <a href="/nahant-property-management.html">Property Management →</a>
+              <a href="/nahant-real-estate.html" aria-label="Nahant real estate">Real Estate <span aria-hidden="true">→</span></a>
+              <a href="/nahant-property-management.html" aria-label="Nahant property management">Property Management <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
+      <details class="photo-notes">
+          <summary>Photo credits</summary>
+          <ul>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Swampscott_.jpg">Boston skyline from the Swampscott shore</a> by Ethomsen · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Light_sunset.jpg">Sailboats and Marblehead Light at sunset</a> by Oceanhistory · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:House_of_the_Seven_Gables_%28front_angle%29_-_Salem%2C_Massachusetts.jpg">The House of the Seven Gables in Salem</a> by Daderot · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:40_steps_edited.jpg">Stairs to Forty Steps Beach in Nahant</a> by Wikinovice13 · Public domain</li>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Massachusetts_street_scene_and_buildings.JPG">Neighboring homes on a Marblehead street</a> by Tomwsulcer · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+          </ul>
+          <p>Images from Wikimedia Commons, cropped for display.</p>
+        </details>
       </section>
 
       <section id="listings" class="listing-section section-spacious">
@@ -2192,6 +2298,13 @@
 
       syncPlayback();
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.market-photo img, .neighborhood-photo img').forEach(photo => {
+      const useCoastalBackdrop = () => photo.remove();
+      photo.addEventListener('error', useCoastalBackdrop, { once: true });
+      if (photo.complete && !photo.naturalWidth) useCoastalBackdrop();
+    });
   </script>
 </body>
 </html>
