@@ -589,6 +589,8 @@
       }
       .btn:hover { transform: none; }
     }
+    #contact .split > * { min-width: 0; overflow-wrap: anywhere; }
+    #contact :is(input, select, textarea) { min-width: 0; max-width: 100%; }
   </style>
 
   <script type="application/ld+json">
@@ -665,6 +667,7 @@
   </script>
 <link rel="stylesheet" href="/swampscott-guides.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -868,6 +871,7 @@
             We help you compare properties and move through the transaction with
             a clearer understanding of the decisions ahead.
           </p>
+          <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Swampscott_.jpg/500px-Swampscott_.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Boston skyline from the Swampscott shore</figcaption></figure>
         </div>
 
         <div class="grid grid-four">
@@ -1246,6 +1250,13 @@
     </section>
   <section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Related free planning tools</h2><p><a href="/seller-net-proceeds-calculator.html">Seller proceeds calculator</a> · <a href="/multifamily-house-hacking-calculator.html">House hacking calculator</a></p></section><section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Explore Swampscott property resources</h2><ul><li><a href="/swampscott-homes-for-sale.html">Swampscott Homes for Sale</a></li><li><a href="/swampscott-condos-for-sale.html">Swampscott Condos for Sale</a></li><li><a href="/swampscott-multifamily-homes.html">Swampscott Multifamily Homes</a></li><li><a href="/swampscott-home-valuation.html">Swampscott Home Valuation</a></li><li><a href="/swampscott-rental-valuation.html">Swampscott Rental Valuation</a></li><li><a href="/swampscott-tenant-placement.html">Swampscott Tenant Placement</a></li><li><a href="/swampscott-housing-market.html">Swampscott Housing Market</a></li><li><a href="/swampscott-property-research.html">Swampscott Property Research</a></li></ul></section><section class="av-guide"><h2>Swampscott buyer, seller and investor guides</h2><div class="av-links"><a href="/swampscott-waterfront-homes.html">Waterfront homes →</a><a href="/swampscott-commuter-rail-homes.html">Homes near the commuter rail →</a><a href="/swampscott-first-time-home-buyer.html">First-time buyers →</a><a href="/swampscott-downsizing.html">Downsizing →</a><a href="/swampscott-selling-a-condo.html">Condo sales →</a><a href="/swampscott-selling-tenant-occupied-property.html">Tenant-occupied sales →</a><a href="/swampscott-pre-listing-repairs.html">Pre-listing repairs →</a><a href="/swampscott-rent-or-sell.html">Rent or sell →</a><a href="/swampscott-house-hacking.html">Owner-occupied two-families →</a><a href="/swampscott-investment-property-analysis.html">Rental investment analysis →</a></div></section></main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Swampscott_.jpg">Boston skyline from the Swampscott shore</a> by Ethomsen · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1373,6 +1384,16 @@
         mobile.addListener(resetMenu);
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

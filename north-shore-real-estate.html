@@ -1051,6 +1051,7 @@
   </script>
   <link rel="stylesheet" href="/core-pages.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -1296,7 +1297,8 @@
         </p>
 
         <div class="city-grid">
-          <article class="city-card">
+          <article class="city-card av-town-card">
+            <a class="av-scene" href="swampscott-real-estate.html" aria-label="Explore Swampscott Real Estate"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Swampscott_.jpg/500px-Swampscott_.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Swampscott Real Estate</h3>
             <p>
               Coastal homes, single-family neighborhoods, condos, multifamily
@@ -1308,7 +1310,8 @@
             </a>
           </article>
 
-          <article class="city-card">
+          <article class="city-card av-town-card">
+            <a class="av-scene" href="marblehead-real-estate.html" aria-label="Explore Marblehead Real Estate"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Marblehead_Light_sunset.jpg/500px-Marblehead_Light_sunset.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Marblehead Real Estate</h3>
             <p>
               Property-specific guidance for distinctive single-family homes,
@@ -1320,7 +1323,8 @@
             </a>
           </article>
 
-          <article class="city-card">
+          <article class="city-card av-town-card">
+            <a class="av-scene" href="salem-real-estate.html" aria-label="Explore Salem Real Estate"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/House_of_the_Seven_Gables_%28front_angle%29_-_Salem%2C_Massachusetts.jpg/500px-House_of_the_Seven_Gables_%28front_angle%29_-_Salem%2C_Massachusetts.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Salem Real Estate</h3>
             <p>
               Buyer, seller, first-time homebuyer, condo, multifamily,
@@ -1332,7 +1336,8 @@
             </a>
           </article>
 
-          <article class="city-card">
+          <article class="city-card av-town-card">
+            <a class="av-scene" href="nahant-real-estate.html" aria-label="Explore Nahant Real Estate"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/40_steps_edited.jpg/500px-40_steps_edited.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
             <h3>Nahant Real Estate</h3>
             <p>
               Local guidance for a small coastal market where individual
@@ -1595,6 +1600,16 @@
   </section>
 </main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Swampscott_.jpg">Boston skyline from the Swampscott shore</a> by Ethomsen · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Wikimedia Commons, cropped for display</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Marblehead_Light_sunset.jpg">Sailboats and Marblehead Light at sunset</a> by Oceanhistory · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Wikimedia Commons, cropped for display</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:House_of_the_Seven_Gables_%28front_angle%29_-_Salem%2C_Massachusetts.jpg">The House of the Seven Gables in Salem</a> by Daderot · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Wikimedia Commons, cropped for display</li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:40_steps_edited.jpg">Stairs to Forty Steps Beach in Nahant</a> by Wikinovice13 · Public domain · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div style="margin-bottom:10px; font-weight:700">
       AV Realty &amp; Management
@@ -1704,6 +1719,16 @@
         });
       });
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>

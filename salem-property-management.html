@@ -483,6 +483,7 @@
   </script>
 <link rel="stylesheet" href="/salem-guides.css">
   <link rel="stylesheet" href="/social-icons.css">
+  <link rel="stylesheet" href="/local-scenes.css">
 </head>
 
 <body>
@@ -573,8 +574,8 @@
             the recurring responsibilities of management, starting
             with the property’s current needs and your priorities.
           </p>
-
-          <div class="callout">
+          <figure class="av-scene"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Salem_Willows_Path.jpg/330px-Salem_Willows_Path.jpg" alt="" width="500" height="375" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Autumn at Salem Willows</figcaption></figure>
+        <div class="callout">
             <h3>Already have tenants in place?</h3>
             <p>
               You do not need to wait for a vacancy to discuss
@@ -978,6 +979,13 @@
     </div>
   <section style="max-width:1120px;margin:28px auto;padding:24px"><h2>Free tools for rental owners</h2><p><a href="/property-management-fee-calculator.html">Compare management fees</a> · <a href="/massachusetts-landlord-resource-center.html">Landlord checklist</a> · <a href="/rent-or-sell-calculator.html">Compare renting and selling</a></p></section><section class="av-guide"><span class="av-label">Local guides and calculators</span><h2>Pricing and leasing</h2><div class="av-links"><a href="/salem-rental-valuation.html">Salem MA rental valuation →</a><a href="/salem-tenant-placement.html">Salem MA tenant placement →</a><a href="/salem-rental-inspection-turnover.html">Salem rental inspections and turnover →</a></div><h2>Managing a Salem rental</h2><div class="av-links"><a href="/salem-property-management-fees.html">Salem property management fees →</a><a href="/salem-absentee-landlords.html">Out-of-state landlord services in Salem →</a><a href="/salem-investment-property-analysis.html">Salem investment property analysis →</a><a href="/salem-multifamily-homes.html">Salem MA multifamily homes for sale →</a></div></section></main>
 
+  <details class="av-credit">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Salem_Willows_Path.jpg">Autumn at Salem Willows</a> by Fletcher6 · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Wikimedia Commons, cropped for display</li>
+    </ul>
+  </details>
+
   <footer>
     <div class="footer-brand">AV Realty &amp; Management</div>
     <address>5 Huron Street, Swampscott, MA 01907</address>
@@ -1085,6 +1093,16 @@
         mobile.addListener(resetMenu);
       }
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.av-scene img').forEach(image => {
+      const hideScene = () => {
+        image.parentElement.hidden = true;
+        image.closest('.av-area-intro')?.classList.remove('av-area-intro');
+      };
+      image.addEventListener('error', hideScene, { once: true });
+      if (image.complete && !image.naturalWidth) hideScene();
+    });
   </script>
 </body>
 </html>
