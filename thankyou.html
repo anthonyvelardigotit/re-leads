@@ -484,7 +484,7 @@
     gtag('config', 'G-4F3M6JQ60E');
     // Count a thank-you arrival once per browser session, not on refresh.
     try {
-      if (!sessionStorage.getItem('av_lead_counted')) {
+      if (!new URLSearchParams(window.location.search).has('buyer_confirmation') && !sessionStorage.getItem('av_lead_counted')) {
         gtag('event', 'generate_lead');
         sessionStorage.setItem('av_lead_counted', '1');
       }
