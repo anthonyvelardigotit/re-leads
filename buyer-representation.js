@@ -6,7 +6,14 @@
     if (typeof window.gtag === 'function') window.gtag('event', event, {buyer_market: market, ...extra});
   };
   document.querySelectorAll('[data-buyer-action]').forEach(link => {
-    link.addEventListener('click', () => track('buyer_cta_click', {cta_type: link.dataset.buyerAction}));
+    link.addEventListener('click', () => {
+      const request = form.querySelector('#buyer-request');
+      const type = link.dataset.requestType;
+      if (request && type && ['Consultation', 'Personalized MLS search', 'Specific listing review'].includes(type)) {
+        request.value = type;
+      }
+      track('buyer_cta_click', {cta_type: link.dataset.buyerAction});
+    });
   });
   // Submit to the existing Web3Forms account. Never send form values to analytics.
   // Without JS the form still submits natively to the existing thank-you page.
