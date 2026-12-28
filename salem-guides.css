@@ -14,7 +14,7 @@
 .av-links a{background:#edf4f2;color:#0b4144;padding:18px;border-left:3px solid #ad8550}
 .av-links a:hover,.av-links a:focus{background:#dbeae6}
 body.av-field .hero h1{font:normal clamp(38px,5.4vw,74px)/1.05 Georgia,serif;letter-spacing:-.035em;max-width:850px;color:white}
-body.av-field .hero{background-image:linear-gradient(100deg,#07162ff5,#082834bb 64%,#07162f70),url('/hero.jpg')}
+body.av-field .hero{background-image:linear-gradient(100deg,#07162ff5,#082834bb 64%,#07162f70),var(--av-hero-image, url("/hero.jpg"))}
 @media(max-width:800px){.av-layout{display:block}.av-note{margin-top:18px}.av-guide{padding-inline:20px}}
 .salem-math label,.salem-math span{display:block;color:white;font:500 15px/1.5 system-ui}
 .salem-math input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #97bcb9;background:#f7fcfa;color:#102541;border-radius:6px;font:500 18px system-ui;padding:10px;margin:5px 0 15px}

@@ -1,0 +1,117 @@
+/* Shared mobile layer, ordered after the page-specific templates.
+   Keep the original desktop image, layout, navigation and form styles. */
+.av-mobile-logo { display: contents; }
+
+@media screen and (max-width: 900px) {
+  :root {
+    --av-hero-image: url("/hero-mobile.webp");
+  }
+
+  /* Allow long labels, values and addresses to wrap instead of widening the page. */
+  :is(h1, h2, h3, p, li, a, label, summary, output, dd) {
+    overflow-wrap: anywhere;
+  }
+  :is(.hero-grid, .resource-hero-grid, .split, .contact-layout, .two-column,
+      .form-grid, .fields, .inputs, .layout, .planning-grid, .grid-two,
+      .grid-three, .grid, .resource-grid, .support-grid) > * {
+    min-inline-size: 0;
+  }
+  :is(fieldset, .panel, .form-card, .form-shell, .results, .table-wrap, .comparison-wrap) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  :is(.table-wrap, .comparison-wrap) {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  :is(.table-wrap, .comparison-wrap):focus-visible {
+    outline: 2px solid #a77827;
+    outline-offset: 3px;
+  }
+
+  /* Existing hamburger logic and links remain the source of truth.
+     Two columns use space efficiently, with thumb-sized, wrapping rows. */
+  :is(.site-nav, .nav-inner, nav[aria-label="Primary navigation"], nav[aria-label="Main navigation"]) > .brand {
+    min-inline-size: 0;
+    flex-shrink: 1;
+  }
+  :is(.site-nav, .nav-inner, .site-head, nav[aria-label="Primary navigation"], nav[aria-label="Main navigation"]) .brand img {
+    flex-shrink: 0;
+  }
+  :is(.hamburger, .menu, .menu-button) {
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+  :is(.nav-links:not([hidden]):not(.av-legacy-menu), .av-legacy-menu.active) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 4px 12px;
+    width: 100%;
+    max-height: min(60vh, 28rem);
+    max-height: min(60dvh, 28rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 8px 2px;
+  }
+  .nav-links[hidden] { display: none !important; }
+  :is(.nav-links:not(.av-legacy-menu), .av-legacy-menu.active) a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 8px;
+    line-height: 1.35;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+  }
+  :is(.nav-links:not(.av-legacy-menu), .av-legacy-menu.active) :is(.portal, .portal-btn) { grid-column: 1 / -1; }
+
+  /* 16px fields prevent focus zoom on iOS while allowing browser zoom.
+     Do not enlarge hidden fields, checkboxes, radio buttons, or range controls. */
+  form :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="image"]), select, textarea) {
+    font-size: max(16px, 1rem);
+    min-height: 48px;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+  form textarea { min-height: 112px; }
+  form :is(label, .fields label, .form-grid label, .inputs label) { font-size: max(.9rem, 14px); }
+  :is(a.btn, a.button, button.btn, button.button, button[type="submit"], .buyer-choice) {
+    min-height: 44px;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid #a77827;
+    outline-offset: 3px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  /* Reserve space for the existing fixed CTA when scrolling to a target. */
+  html:has(.mobile-contact) {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-contact.av-contact-out-of-way { display: none !important; }
+  .mobile-contact a {
+    min-height: 44px;
+    padding-inline: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  form :is(.form-grid, .fields, .inputs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Keep calculator labels and language controls usable on narrow screens. */
+  .hero-top { flex-wrap: wrap; }
+  .cost-results div, .results .row { flex-wrap: wrap; }
+  .footer-links { row-gap: 12px; }
+}
+
+@media screen and (max-width: 350px) {
+  :is(.nav-links:not([hidden]):not(.av-legacy-menu), .av-legacy-menu.active) { grid-template-columns: minmax(0, 1fr); }
+  :is(.site-nav, .nav-inner, nav[aria-label="Primary navigation"], nav[aria-label="Main navigation"]) > .brand {
+    gap: 6px;
+  }
+}

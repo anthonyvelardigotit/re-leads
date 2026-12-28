@@ -181,7 +181,7 @@
     /* Hero */
 
     .hero {
-      background: linear-gradient(95deg, #07162ff7, #07162fd9 48%, #07162f80), url("/hero.jpg") center / cover;
+      background: linear-gradient(95deg, #07162ff7, #07162fd9 48%, #07162f80), var(--av-hero-image, url("/hero.jpg")) center / cover;
       background-color: var(--navy);
       color: white;
     }
@@ -658,6 +658,8 @@
   <!-- Google Analytics 4 -->
   <script defer src="/analytics.js"></script>
   <link rel="stylesheet" href="/social-icons.css">
+<link rel="stylesheet" href="/mobile-enhancements.css">
+<script defer src="/mobile-enhancements.js"></script>
 </head>
 
 <body>
@@ -665,7 +667,7 @@
 
   <nav aria-label="Main navigation">
     <a class="brand" href="/" aria-label="AV Realty &amp; Management home">
-      <img src="logo.png" alt="" width="67" height="48">
+      <picture class="av-mobile-logo"><source media="(max-width: 900px)" type="image/webp" srcset="/logo-mobile.webp"><img src="logo.png" alt="" width="67" height="48"></picture>
       <span>AV Realty<br>&amp; Management</span>
     </a>
 
@@ -732,7 +734,7 @@
       <p class="eyebrow">Our team</p>
       <h2 id="support-title">Who you’ll work with</h2>
       <article class="team-lead" id="anthony">
-        <img src="headshot.jpg" alt="Anthony Velardi" width="720" height="900">
+        <img src="headshot.jpg" alt="Anthony Velardi" width="720" height="900" loading="lazy" decoding="async">
         <div>
           <h3>Anthony Velardi</h3>
           <strong>Owner &amp; Managing Broker</strong>

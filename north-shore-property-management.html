@@ -21,7 +21,8 @@
   <meta name="twitter:description" content="Local property management for North Shore Massachusetts landlords and investors.">
   <meta name="twitter:image" content="https://avrealtymanagement.com/hero.jpg">
 
-  <link rel="preload" as="image" href="hero.jpg">
+  <link rel="preload" as="image" href="hero.jpg" media="(min-width: 901px)">
+  <link rel="preload" as="image" href="/hero-mobile.webp" media="(max-width: 900px)">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,7 +197,7 @@
           rgba(7, 25, 54, .79) 50%,
           rgba(7, 25, 54, .28)
         ),
-        url('hero.jpg') center/cover;
+        var(--av-hero-image, url("hero.jpg")) center/cover;
       padding: 90px 24px;
       min-height: 560px;
       display: flex;
@@ -1115,6 +1116,8 @@
   <link rel="stylesheet" href="/core-pages.css">
   <link rel="stylesheet" href="/social-icons.css">
   <link rel="stylesheet" href="/local-scenes.css">
+<link rel="stylesheet" href="/mobile-enhancements.css">
+<script defer src="/mobile-enhancements.js"></script>
 </head>
 
 <body>
@@ -1122,7 +1125,7 @@
 
   <nav aria-label="Primary navigation">
     <a class="brand" href="/" aria-label="AV Realty &amp; Management home">
-      <img src="/logo.png" alt="" width="78" height="56">
+      <picture class="av-mobile-logo"><source media="(max-width: 900px)" type="image/webp" srcset="/logo-mobile.webp"><img src="/logo.png" alt="" width="78" height="56"></picture>
       <span>AV Realty<br>&amp; Management</span>
     </a>
 

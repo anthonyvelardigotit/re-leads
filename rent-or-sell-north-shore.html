@@ -210,7 +210,7 @@
           rgba(7,22,47,.78) 65%,
           rgba(7,22,47,.55)
         ),
-        url("/hero.jpg") center / cover no-repeat;
+        var(--av-hero-image, url("/hero.jpg")) center / cover no-repeat;
     }
 
     .breadcrumbs {
@@ -746,6 +746,8 @@
   <!-- Google Analytics 4 -->
   <script defer src="/analytics.js"></script>
   <link rel="stylesheet" href="/social-icons.css">
+<link rel="stylesheet" href="/mobile-enhancements.css">
+<script defer src="/mobile-enhancements.js"></script>
 </head>
 
 <body>
@@ -754,7 +756,7 @@
   <nav class="site-nav" aria-label="Main navigation">
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="AV Realty & Management home">
-        <img src="/logo.png" alt="" width="78" height="56">
+        <picture class="av-mobile-logo"><source media="(max-width: 900px)" type="image/webp" srcset="/logo-mobile.webp"><img src="/logo.png" alt="" width="78" height="56"></picture>
         <span>AV Realty<br>&amp; Management</span>
       </a>
 

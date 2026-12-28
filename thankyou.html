@@ -127,7 +127,7 @@
     header {
       background:
         linear-gradient(rgba(7,22,47,0.76), rgba(7,22,47,0.66)),
-        url('hero.jpg') no-repeat center center/cover;
+        var(--av-hero-image, url("hero.jpg")) no-repeat center center/cover;
       color: white;
       text-align: center;
       padding: 72px 20px 56px;
@@ -477,6 +477,7 @@
 
   <!-- Google Analytics 4 -->
   <script defer src="/analytics.js"></script>
+<link rel="stylesheet" href="/mobile-enhancements.css">
 </head>
 
 <body>
@@ -488,7 +489,7 @@
       <span></span>
     </button>
 
-    <div class="nav-links" id="navLinks">
+    <div class="nav-links av-legacy-menu" id="navLinks">
       <a href="north-shore-real-estate.html">Real Estate</a>
       <a href="north-shore-property-management.html">Property Management</a>
       <a href="north-shore-ma-apartments.html">Apartments</a>
@@ -502,7 +503,7 @@
     <div class="hero-overlay">
       <div class="logo-container">
         <a href="index.html">
-          <img src="logo.png" alt="AV Realty & Management Logo">
+          <picture class="av-mobile-logo"><source media="(max-width: 900px)" type="image/webp" srcset="/logo-mobile.webp"><img src="logo.png" alt="AV Realty & Management Logo"></picture>
         </a>
       </div>
 
