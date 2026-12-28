@@ -3,7 +3,8 @@
   if (!form) return;
   const market = form.dataset.market;
   const track = (event, extra = {}) => {
-    if (typeof window.gtag === 'function') window.gtag('event', event, {buyer_market: market, ...extra});
+    if (window.avAnalytics) window.avAnalytics.track(event, {buyer_market: market, ...extra});
+    else if (typeof window.gtag === 'function') window.gtag('event', event, {buyer_market: market, ...extra});
   };
   document.querySelectorAll('[data-buyer-action]').forEach(link => {
     link.addEventListener('click', () => {
