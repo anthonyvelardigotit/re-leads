@@ -1520,22 +1520,100 @@
       .market-grid .market-photo h3 { font-size: 2rem; margin: 0; }
       .market-photo { aspect-ratio: 16 / 10; }
     }
+    /* Homepage motion: static content remains visible without JavaScript. */
     @media (prefers-reduced-motion: no-preference) {
-      .market-photo img, .neighborhood-photo img { transition: transform .9s ease; }
+      @keyframes av-home-reveal {
+        from { opacity: .68; translate: 0 14px; }
+        to { opacity: 1; translate: 0 0; }
+      }
+
+      .av-home-revealed {
+        animation: av-home-reveal .62s cubic-bezier(.2,.75,.25,1) var(--av-reveal-delay, 0ms) backwards;
+      }
+
+      .av-home-revealed:focus-within {
+        animation: none;
+      }
+
+      .pillar-grid > :nth-child(2), .why-grid > :nth-child(2),
+      .market-grid > :nth-child(2) { --av-reveal-delay: 85ms; }
+      .pillar-grid > :nth-child(3), .why-grid > :nth-child(3),
+      .market-grid > :nth-child(3) { --av-reveal-delay: 170ms; }
+      .market-grid > :nth-child(4) { --av-reveal-delay: 255ms; }
+
+      .market-photo img, .neighborhood-photo img { transition: transform .7s ease, scale .7s ease; }
+      .market-photo h3::before {
+        transform-origin: left;
+        transition: transform .35s ease;
+      }
+      .market-links span, .resource-link strong {
+        display: inline-block;
+        transition: translate .25s ease;
+      }
+      .market-photo:focus-visible h3::before { transform: scaleX(1.6); }
+      .market-links a:focus-visible span,
+      .resource-link:focus-visible strong { translate: 4px 0; }
+
       @media (hover: hover) {
         .market-photo:hover img, .neighborhood-photo:hover img { transform: scale(1.05); }
+        .market-photo:hover h3::before { transform: scaleX(1.6); }
+        .market-links a:hover span, .resource-link:hover strong { translate: 4px 0; }
       }
-      @supports (animation-timeline: view()) {
-        @keyframes coast-entry {
-          from { opacity: .74; transform: translateY(18px); }
-          to { opacity: 1; transform: translateY(0); }
+
+      @media (min-width: 901px) {
+        /* Decorative reading progress along the sticky navigation. */
+        .av-home-motion .site-nav::after {
+          content: "";
+          position: absolute;
+          inset: auto 0 0;
+          height: 2px;
+          background: #d7bb7a;
+          transform-origin: left;
+          transform: scaleX(var(--av-page-progress, 0));
+          pointer-events: none;
         }
-        .market-card, .neighborhood-photo, .listing-copy {
-          animation: coast-entry linear both;
-          animation-timeline: view();
-          animation-range: entry 0% entry 45%;
+
+        /* A gold accent follows the existing "Why AV" service story. */
+        .av-home-motion .why-grid { position: relative; }
+        .av-home-motion .why-grid::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: -12px;
+          width: 2px;
+          background: var(--gold);
+          transform-origin: top;
+          transform: scaleY(var(--av-story-progress, 0));
+          pointer-events: none;
         }
-        .market-card:focus-within, .neighborhood-photo:focus { animation: none; }
+
+        /* Overscan keeps the cropped image inside its frame while it moves. */
+        .av-home-motion .market-photo img,
+        .av-home-motion .neighborhood-photo img {
+          scale: 1.08;
+          translate: 0 var(--av-photo-shift, 0px);
+          transform: none;
+        }
+
+        @media (hover: hover) {
+          .av-home-motion .market-photo:hover img,
+          .av-home-motion .neighborhood-photo:hover img { scale: 1.13; }
+        }
+
+        .av-home-motion .market-photo:focus-visible img,
+        .av-home-motion .neighborhood-photo:focus-visible img { scale: 1.13; }
+      }
+
+      @media (max-width: 900px) {
+        @keyframes av-home-reveal {
+          from { opacity: .8; translate: 0 6px; }
+          to { opacity: 1; translate: 0 0; }
+        }
+        .av-home-revealed {
+          animation-delay: 0ms;
+          animation-duration: .38s;
+        }
       }
     }
   </style>
@@ -2392,6 +2470,123 @@
         const observer = new ResizeObserver(schedule);
         observer.observe(document.body);
       }
+    })();
+  </script>
+  <script>
+    /* Homepage motion */
+    (() => {
+      const root = document.documentElement;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = window.matchMedia("(min-width: 901px)");
+      const photos = [...document.querySelectorAll(".market-photo, .neighborhood-photo")];
+      const story = document.querySelector(".why-grid");
+      const targets = [...document.querySelectorAll(
+        "#services > h2, #reviews > h2, #markets-heading, #contact > h2, " +
+        ".pillar-card, .why-item, .market-card, .section-heading-left, " +
+        ".listing-copy, .resource-intro"
+      )];
+      const revealed = new WeakSet();
+      let observer;
+      let framePending = false;
+      const clamp = value => Math.max(0, Math.min(1, value));
+      const continuousMotion = () => desktop.matches && !reduced.matches;
+
+      const clearMotion = () => {
+        root.classList.remove("av-home-motion");
+        root.style.removeProperty("--av-page-progress");
+        story?.style.removeProperty("--av-story-progress");
+        photos.forEach(photo => photo.style.removeProperty("--av-photo-shift"));
+      };
+
+      const updateMotion = () => {
+        framePending = false;
+        if (!continuousMotion()) return;
+
+        // Read all geometry before writing styles to avoid repeated layout work.
+        const height = window.innerHeight;
+        const scrollable = Math.max(0, root.scrollHeight - height);
+        const pageProgress = scrollable ? clamp(window.scrollY / scrollable) : 0;
+        const storyRect = story?.getBoundingClientRect();
+        const storyProgress = storyRect?.height
+          ? clamp((height * .75 - storyRect.top) / storyRect.height) : 0;
+        const shifts = photos.map(photo => {
+          const rect = photo.getBoundingClientRect();
+          if (rect.bottom <= 0 || rect.top >= height || !rect.height) return null;
+          const progress = clamp((height - rect.top) / (height + rect.height));
+          const range = Math.min(12, rect.height * .035);
+          return ((progress * 2 - 1) * range).toFixed(2) + "px";
+        });
+
+        root.style.setProperty("--av-page-progress", pageProgress.toFixed(4));
+        story?.style.setProperty("--av-story-progress", storyProgress.toFixed(4));
+        photos.forEach((photo, index) => {
+          if (shifts[index] !== null) photo.style.setProperty("--av-photo-shift", shifts[index]);
+        });
+      };
+
+      const schedule = () => {
+        if (!continuousMotion() || framePending) return;
+        framePending = true;
+        window.requestAnimationFrame(updateMotion);
+      };
+
+      const setupReveals = () => {
+        observer?.disconnect();
+        observer = undefined;
+        if (reduced.matches || !("IntersectionObserver" in window)) return;
+        observer = new IntersectionObserver(entries => {
+          if (reduced.matches) return;
+          entries.forEach(entry => {
+            if (!entry.isIntersecting || revealed.has(entry.target)) return;
+            revealed.add(entry.target);
+            entry.target.classList.add("av-home-revealed");
+            observer?.unobserve(entry.target);
+          });
+        }, { threshold: .08, rootMargin: "0px 0px -4% 0px" });
+        targets.forEach(target => {
+          if (!revealed.has(target)) observer.observe(target);
+        });
+      };
+
+      const syncMode = () => {
+        if (continuousMotion()) {
+          root.classList.add("av-home-motion");
+          schedule();
+        } else {
+          clearMotion();
+        }
+      };
+
+      const onMediaChange = (query, callback) => {
+        if (query.addEventListener) query.addEventListener("change", callback);
+        else query.addListener(callback);
+      };
+
+      const finishReveal = event => {
+        if (event.animationName === "av-home-reveal") {
+          event.target.classList.remove("av-home-revealed");
+        }
+      };
+      document.addEventListener("animationend", finishReveal);
+      document.addEventListener("animationcancel", finishReveal);
+      onMediaChange(reduced, () => {
+        if (reduced.matches) {
+          targets.forEach(target => target.classList.remove("av-home-revealed"));
+        }
+        setupReveals();
+        syncMode();
+      });
+      onMediaChange(desktop, syncMode);
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", syncMode);
+      window.addEventListener("pageshow", schedule);
+      window.addEventListener("load", schedule);
+      if ("ResizeObserver" in window) {
+        const layout = new ResizeObserver(schedule);
+        layout.observe(document.body);
+      }
+      setupReveals();
+      syncMode();
     })();
   </script>
 </body>
