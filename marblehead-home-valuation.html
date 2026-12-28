@@ -160,7 +160,7 @@
       color: #fff;
       background:
         linear-gradient(90deg, rgba(7,22,47,.95), rgba(7,22,47,.76) 60%, rgba(7,22,47,.48)),
-        url("/hero.jpg") center / cover no-repeat;
+        var(--av-hero-image, url("/hero.jpg")) center / cover no-repeat;
       padding: 30px 0 78px;
     }
 
@@ -597,10 +597,12 @@
   <script defer src="/analytics.js"></script>
 <link rel="stylesheet" href="/marblehead-guides.css">
   <link rel="stylesheet" href="/social-icons.css">
+<link rel="stylesheet" href="/mobile-enhancements.css">
+<script defer src="/mobile-enhancements.js"></script>
 </head><body><a class="skip-link" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main navigation">
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="AV Realty & Management home">
-        <img src="/logo.png" alt="" width="78" height="56">
+        <picture class="av-mobile-logo"><source media="(max-width: 900px)" type="image/webp" srcset="/logo-mobile.webp"><img src="/logo.png" alt="" width="78" height="56"></picture>
         <span>AV Realty<br>&amp; Management</span>
       </a>
 
