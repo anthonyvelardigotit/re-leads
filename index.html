@@ -779,6 +779,49 @@
       display: none;
     }
 
+    /* Desktop floating contact action (mobile contact bar is unchanged). */
+    .desktop-contact-cta {
+      display: none;
+    }
+
+    @media (min-width: 901px) {
+      .desktop-contact-cta.is-ready {
+        position: fixed;
+        right: clamp(20px, 3vw, 40px);
+        bottom: clamp(20px, 3vw, 40px);
+        z-index: 990;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 24px;
+        border: 1px solid #d7bb7a;
+        border-radius: 8px;
+        background: #d7bb7a;
+        color: var(--navy);
+        box-shadow: 0 5px 20px rgba(7, 22, 47, .22);
+        text-decoration: none;
+        font-size: .9rem;
+        font-weight: 700;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .25s ease, visibility 0s linear .25s, background .2s ease;
+      }
+
+      .desktop-contact-cta.is-ready.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+      }
+
+      .desktop-contact-cta.is-ready:hover {
+        background: #ead9ad;
+        color: var(--navy);
+      }
+    }
+
     /* Tablet and navigation layouts */
 
     @media (min-width: 901px) {
@@ -1923,7 +1966,7 @@
         </div>
       </section>
 
-      <section id="contact">
+      <section id="contact" tabindex="-1">
         <h2>Start the Conversation</h2>
         <p class="section-intro">
           Tell us what you are working on, whether it is buying, selling,
@@ -2093,6 +2136,8 @@
       </a>
     </div>
   </footer>
+
+  <a class="desktop-contact-cta" id="desktop-contact-cta" href="#contact" tabindex="-1" aria-hidden="true">Contact Us</a>
 
   <div class="mobile-contact" aria-label="Quick contact">
     <a href="tel:+19782773435">Call Us</a>
@@ -2305,6 +2350,49 @@
       photo.addEventListener('error', useCoastalBackdrop, { once: true });
       if (photo.complete && !photo.naturalWidth) useCoastalBackdrop();
     });
+  </script>
+  <script>
+    /* Desktop floating contact action */
+    (() => {
+      const cta = document.getElementById("desktop-contact-cta");
+      const contact = document.getElementById("contact");
+      const desktop = window.matchMedia("(min-width: 901px)");
+      if (!cta || !contact) return;
+
+      const sync = () => {
+        // Stay hidden once contact enters the viewport, including below it.
+        const visible = desktop.matches && contact.getBoundingClientRect().top > window.innerHeight;
+        if (!visible && document.activeElement === cta) {
+          if (desktop.matches) contact.focus({ preventScroll: true });
+          else cta.blur();
+        }
+        cta.classList.toggle("is-visible", visible);
+        cta.tabIndex = visible ? 0 : -1;
+        cta.setAttribute("aria-hidden", String(!visible));
+      };
+
+      let pending = false;
+      const schedule = () => {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(() => {
+          pending = false;
+          sync();
+        });
+      };
+
+      sync();
+      cta.classList.add("is-ready");
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      window.addEventListener("pageshow", schedule);
+      window.addEventListener("load", schedule);
+      // Recheck position if images or third-party content change the page height.
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(schedule);
+        observer.observe(document.body);
+      }
+    })();
   </script>
 </body>
 </html>
